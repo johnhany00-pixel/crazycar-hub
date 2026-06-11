@@ -1,0 +1,272 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب قطعة غيار - CrazyCar Hub</title>
+    <style>
+        /* إعدادات عامة للصفحة */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #0b0b0b 0%, #1a1a1a 100%); 
+            color: #fff; 
+            padding: 20px; 
+            line-height: 1.6; 
+            min-height: 100vh;
+        }
+        /* حاوي الصفحة الرئيسي */
+        .container { 
+            max-width: 600px; 
+            margin: auto; 
+            background: #1c1c1c; 
+            padding: 30px; 
+            border-radius: 15px; 
+            border-top: 6px solid #d4af37; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+        }
+        /* تنسيق العنوان الرئيسي */
+        h2 { 
+            text-align: center; 
+            color: #d4af37; 
+            margin-bottom: 25px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            font-size: 1.8em;
+        }
+        /* تنسيق النص التوضيحي */
+        .intro-text { 
+            text-align: center; 
+            color: #888; 
+            font-size: 14px; 
+            margin-bottom: 30px; 
+        }
+        /* تنسيق التسميات */
+        label { 
+            display: block; 
+            margin: 20px 0 8px; 
+            color: #d4af37; 
+            font-weight: bold; 
+            font-size: 0.95em;
+        }
+        /* تنسيق حقول الإدخال */
+        input, select, textarea { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 10px; 
+            border: 2px solid #333; 
+            background: #2a2a2a; 
+            color: #fff; 
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        /* تأثير عند التركيز على الحقول */
+        input:focus, textarea:focus { 
+            border-color: #d4af37; 
+            outline: none; 
+            background: #333; 
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        /* تنسيق مجموعة رفع الملفات */
+        .file-input-group { 
+            background: #262626; 
+            padding: 20px; 
+            border-radius: 10px; 
+            border: 2px dashed #d4af37; 
+            margin: 20px 0; 
+        }
+        /* تنسيق تسميات الملفات */
+        .file-label { 
+            font-size: 0.9em; 
+            color: #bbb; 
+            display: block; 
+            margin-bottom: 10px; 
+        }
+        /* تنسيق ملف الإدخال */
+        input[type="file"] {
+            padding: 10px;
+            background: #333;
+            border: 1px solid #444;
+        }
+        /* تنسيق زر الإرسال */
+        button { 
+            width: 100%; 
+            padding: 18px; 
+            background: linear-gradient(45deg, #d4af37, #f1c40f); 
+            border: none; 
+            color: #000; 
+            font-weight: bold; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 18px; 
+            margin-top: 25px; 
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        /* تأثير hover على الزر */
+        button:hover:not(:disabled) { 
+            background: linear-gradient(45deg, #fff, #f39c12); 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+        /* حالة التحميل للزر */
+        button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        /* تنسيق النص السفلي */
+        .footer-text { 
+            text-align: center; 
+            font-size: 13px; 
+            color: #888; 
+            margin-top: 25px; 
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        /* تنسيق خط الفاصل */
+        hr { 
+            border: 0; 
+            border-top: 2px solid #333; 
+            margin: 25px 0; 
+        }
+        /* رسائل الخطأ */
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+        /* حالة النجاح */
+        .success-message {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .container { padding: 20px; margin: 10px; }
+            h2 { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>CRAZYCAR HUB 🏎️</h2>
+    <p class="intro-text">يرجى تعبئة بيانات الطلب بدقة لضمان ارسال عرض سعر وأسرع تسليم</p>
+    
+    <div id="successMessage" class="success-message">
+        تم إرسال طلبك بنجاح! سيتم التواصل معك خلال 24 ساعة.
+    </div>
+    
+    <form id="sparePartsForm" action="https://formsubmit.co/johnhany00@gmail.com" method="POST" enctype="multipart/form-data">
+        
+        <input type="hidden" name="_subject" value="طلب قطعة غيار جديد - CrazyCar Hub">  <input type="hidden" name="_template" value="table">  <input type="hidden" name="_captcha" value="false">   <input type="hidden" name="_next" value="https://wa.me/971547974246text=تم%20إرسال%20الطلب%20بنجاح!"> <label for="name">الاسم الكامل *</label>
+        <input type="text" id="name" name="name" required autocomplete="name" placeholder="أحمد محمد أحمد">
+        <div class="error-message" id="nameError">الرجاء إدخال اسم صحيح</div>
+
+        <label for="address">العنوان (المدينة في سلطنة عمان) *</label>
+        <input type="text" id="address" name="address" required autocomplete="address" placeholder="مسقط - المعبيلة - شارع النهضة">
+
+        <label for="phone">رقم التواصل (واتساب) *</label>
+        <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="968XXXXXXXX" pattern="968[0-9]{8}">
+        <div class="error-message" id="phoneError">رقم الهاتف يجب أن يبدأ بـ 968 ويحتوي على 10 أرقام</div>
+        
+        <hr>
+
+        <label for="car_model">نوع السيارة وموديلها *</label>
+        <input type="text" id="car_model" name="car_model" required autocomplete="off" placeholder="تويوتا لاندكروزر VX 2020">
+
+        <label for="vin_number">رقم الشاصي (VIN)</label>
+        <input type="text" id="vin_number" name="vin_number" autocomplete="off" placeholder="JTEBU5JR4J5581234" maxlength="17">
+
+        <label for="part_details">وصف القطعة المطلوبة بالتفصيل *</label>
+        <textarea id="part_details" name="part_details" rows="4" required autocomplete="off" placeholder="مثال: فلتر زيت أصلي لتويوتا لاندكروزر 2020 - رقم القطعة 90915-YZZD1"></textarea>
+
+        <div class="file-input-group">
+            <span style="color: #d4af37; font-weight: bold; font-size: 1.1em;">📎 المرفقات (صور ومستندات):</span>
+            
+            <label class="file-label">🖼️ صورة القطعة المطلوبة</label>
+            <input type="file" name="part_image" accept="image/*" multiple>
+
+            <label class="file-label">🚗 صورة السيارة</label>
+            <input type="file" name="car_image" accept="image/*" multiple>
+
+            <label class="file-label">📄 صورة الملكية (الليسن) </label>
+            <input type="file" name="license_image" accept="image/*,application/pdf">
+        </div>
+
+        <button type="submit" id="submitBtn">
+            🚀 إرسال الطلب الآن واستلم  عرض سعر
+        </button>
+        
+        <p class="footer-text">
+            ✅ سيتم التواصل معكم بعرض السعر خلال 24 ساعة <br>
+            📞 لأي استفسار، يرجى التواصل عبر الواتساب: <a href="https://wa.me/971547974246" style="color: #d4af37; text-decoration: none;">0547974246</a>
+        </p>
+    </form>
+</div>
+
+<script>
+    // جافا سكريبت للتحقق والتحسينات
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('sparePartsForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const phoneInput = document.getElementById('phone');
+
+        // التحقق من رقم الهاتف العماني
+        phoneInput.addEventListener('input', function() {
+            const phone = this.value;
+            const omanPattern = /^968[0-9]{8}$/;
+            const errorDiv = document.getElementById('phoneError');
+            
+            if (phone && !omanPattern.test(phone)) {
+                errorDiv.style.display = 'block';
+                this.setCustomValidity('رقم هاتف غير صحيح');
+            } else {
+                errorDiv.style.display = 'none';
+                this.setCustomValidity('');
+            }
+        });
+
+        // معالج إرسال النموذج
+        form.addEventListener('submit', function(e) {
+            // التحقق النهائي
+            const requiredFields = ['name', 'address', 'phone', 'car_model', 'part_details'];
+            let isValid = true;
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    isValid = false;
+                    showError(fieldId, 'هذا الحقل مطلوب');
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                return false;
+            }
+
+            // إظهار حالة التحميل
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ جاري الإرسال... يرجى الانتظار';
+        });
+
+        // دالة عرض رسالة خطأ
+        function showError(fieldId, message) {
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+        }
+    });
+</script>
+</body>
+</html>
